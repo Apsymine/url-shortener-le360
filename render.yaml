@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: url-shortener-le360
+    env: node
+    region: frankfurt  # Tu peux changer pour oregon, singapore, etc.
+    plan: free
+    buildCommand: "npm install"
+    startCommand: "node server.js"
+    autoDeploy: true
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: shorturl.le360maroc.com
+      - key: PORT
+        value: 10000
+
+    disk:
+      name: urls-data
+      mountPath: /data
+      sizeGB: 1
